@@ -1,0 +1,3080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#176b45" />
+  <meta name="description" content="Sad Traders Admin Dashboard" />
+  <title>Sad Traders — Admin Dashboard</title>
+
+  <style>
+    :root {
+      --green: #176b45;
+      --green-dark: #0f4f33;
+      --green-soft: #eaf7f0;
+      --gold: #f4b942;
+      --cream: #fffaf0;
+      --bg: #f5f7f6;
+      --text: #202522;
+      --muted: #68736d;
+      --white: #ffffff;
+      --danger: #c62828;
+      --danger-soft: #ffebee;
+      --border: #dfe6e1;
+      --shadow: 0 8px 30px rgba(15, 79, 51, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* LOGIN */
+
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at top right, rgba(244, 185, 66, 0.22), transparent 35%),
+        linear-gradient(135deg, #eaf7f0, #f7f8f6);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--white);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+      padding: 32px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+
+    .brand-logo {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--green);
+      color: white;
+      font-size: 26px;
+      font-weight: 900;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 25px;
+    }
+
+    .brand p {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .login-title {
+      margin: 0 0 8px;
+      font-size: 25px;
+    }
+
+    .login-subtitle {
+      color: var(--muted);
+      margin: 0 0 24px;
+      line-height: 1.5;
+    }
+
+    /* FORM */
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 11px;
+      padding: 12px 13px;
+      outline: none;
+      transition: 0.2s ease;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(23, 107, 69, 0.1);
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 11px;
+      padding: 12px 17px;
+      font-weight: 800;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-secondary {
+      background: #eef2ef;
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #352500;
+    }
+
+    .full {
+      width: 100%;
+    }
+
+    .error-box {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    /* APP */
+
+    #app {
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-menu {
+      display: none;
+      border: 0;
+      background: #eef2ef;
+      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      font-size: 20px;
+    }
+
+    .top-brand {
+      font-weight: 900;
+      font-size: 20px;
+      color: var(--green-dark);
+    }
+
+    .top-brand small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-email {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      min-height: calc(100vh - 68px);
+    }
+
+    .sidebar {
+      background: var(--white);
+      border-right: 1px solid var(--border);
+      padding: 20px 13px;
+    }
+
+    .sidebar-title {
+      padding: 10px 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      padding: 12px;
+      border-radius: 11px;
+      margin-bottom: 4px;
+      font-weight: 700;
+      color: #47514b;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    .main {
+      padding: 25px;
+      max-width: 1500px;
+      width: 100%;
+      margin: auto;
+    }
+
+    .page-title {
+      margin-bottom: 22px;
+    }
+
+    .page-title h2 {
+      margin: 0 0 5px;
+      font-size: 29px;
+    }
+
+    .page-title p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* STATS */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-card .icon {
+      font-size: 25px;
+    }
+
+    .stat-card .number {
+      font-size: 28px;
+      font-weight: 900;
+      margin-top: 8px;
+    }
+
+    .stat-card .label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 3px;
+    }
+
+    /* TOOLBAR */
+
+    .toolbar {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar-search {
+      max-width: 430px;
+    }
+
+    .toolbar-right {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* PRODUCT GRID */
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 0.78;
+      object-fit: contain;
+      background: #f4f7f5;
+      display: block;
+    }
+
+    .product-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-category {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .product-name {
+      font-size: 16px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .product-unit {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 5px;
+    }
+
+    .product-price {
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--green-dark);
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .product-status {
+      font-size: 11px;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .available {
+      color: var(--green);
+    }
+
+    .unavailable {
+      color: var(--danger);
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    /* TABLE */
+
+    .table-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+    }
+
+    th,
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f7faf8;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .order-status {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #fff4d8;
+      color: #7a5800;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    /* MODALS */
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 30, 22, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 21px;
+    }
+
+    .close-btn {
+      border: 0;
+      background: #f0f3f1;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 20px;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--border);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+    }
+
+    .image-preview {
+      width: 130px;
+      height: 100px;
+      object-fit: contain;
+      background: #f4f7f5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 8px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 10px 0;
+    }
+
+    .checkbox-row input {
+      width: auto;
+    }
+
+    /* TOAST */
+
+    #toastContainer {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(380px, calc(100vw - 36px));
+    }
+
+    .toast {
+      background: #202522;
+      color: white;
+      padding: 13px 15px;
+      border-radius: 11px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+      font-size: 14px;
+      animation: toastIn 0.25s ease;
+    }
+
+    .toast.success {
+      background: var(--green);
+    }
+
+    .toast.error {
+      background: var(--danger);
+    }
+
+    @keyframes toastIn {
+      from {
+        transform: translateY(15px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .empty {
+      background: white;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 45px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-icon {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .loading {
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .info-box {
+      background: var(--green-soft);
+      color: var(--green-dark);
+      padding: 13px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .danger-box {
+      background: var(--danger-soft);
+      color: var(--danger);
+      padding: 13px;
+      border-radius: 11px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 1100px) {
+      .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .topbar {
+        padding: 0 12px;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 68px;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        z-index: 80;
+        transform: translateX(-105%);
+        transition: transform 0.25s ease;
+        box-shadow: 10px 0 35px rgba(0, 0, 0, 0.1);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .main {
+        padding: 17px 12px 30px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .toolbar-search {
+        max-width: none;
+      }
+
+      .toolbar-right {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .user-email {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 24px 18px;
+      }
+
+      .top-brand {
+        font-size: 17px;
+      }
+
+      .stats {
+        gap: 9px;
+      }
+
+      .stat-card {
+        padding: 13px;
+      }
+
+      .stat-card .number {
+        font-size: 22px;
+      }
+
+      .product-body {
+        padding: 11px;
+      }
+
+      .product-name {
+        font-size: 14px;
+      }
+
+      .product-price {
+        font-size: 18px;
+      }
+
+      .product-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-overlay {
+        padding: 8px;
+      }
+
+      .modal {
+        border-radius: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       SUPABASE CONFIGURATION
+       =========================================================
+
+       This uses the Supabase project information you provided.
+
+       IMPORTANT:
+       The key below is the PUBLIC/PUBLISHABLE key.
+       Never put a Supabase service_role/secret key in this website.
+
+       If you ever regenerate your publishable key, change it here.
+  ========================================================== -->
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    const SUPABASE_URL = "https://ggduozdrhwkkqpwrhsgl.supabase.co";
+
+    const SUPABASE_ANON_KEY =
+      "sb_publishable_8F_OjnM8zAZUt1-fmKD-Aw_DelIJezN";
+
+    /*
+      IMPORTANT STORAGE SETTING
+
+      Change this ONLY if the name of the Supabase Storage bucket
+      you created is different.
+
+      Example:
+      const STORAGE_BUCKET = "product-images";
+    */
+    const STORAGE_BUCKET = "product-images";
+
+    /*
+      Your two business contact numbers.
+    */
+    const SHOP_PHONE_1 = "9044580975";
+    const SHOP_PHONE_2 = "9793398699";
+
+    const SHOP_EMAIL_1 = "saadexotic786@gmail.com";
+    const SHOP_EMAIL_2 = "sadtraders292@gmail.com";
+
+    const supabaseClient =
+      window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  </script>
+
+
+  <!-- =========================================================
+       LOGIN SCREEN
+  ========================================================== -->
+
+  <section id="loginScreen">
+
+    <div class="login-card">
+
+      <div class="brand">
+        <div class="brand-logo">ST</div>
+
+        <div>
+          <h1>Sad Traders</h1>
+          <p>Admin Management</p>
+        </div>
+      </div>
+
+      <h2 class="login-title">Admin Login</h2>
+
+      <p class="login-subtitle">
+        Sign in to manage products, prices, images and customer orders.
+      </p>
+
+      <div id="loginError" class="error-box hidden"></div>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="loginEmail">Admin Email</label>
+          <input
+            id="loginEmail"
+            type="email"
+            autocomplete="email"
+            placeholder="Enter admin email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input
+            id="loginPassword"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter password"
+            required
+          />
+        </div>
+
+        <button id="loginButton" class="btn btn-primary full" type="submit">
+          🔐 Login to Admin
+        </button>
+
+      </form>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       ADMIN APPLICATION
+  ========================================================== -->
+
+  <section id="app" class="hidden">
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+
+        <button
+          id="mobileMenuButton"
+          class="mobile-menu"
+          aria-label="Open menu"
+          type="button"
+        >
+          ☰
+        </button>
+
+        <div class="top-brand">
+          Sad Traders
+          <small>Admin Dashboard</small>
+        </div>
+
+      </div>
+
+      <div class="top-actions">
+
+        <span id="adminEmail" class="user-email"></span>
+
+        <button
+          id="refreshButton"
+          class="btn btn-secondary"
+          type="button"
+        >
+          ↻ Refresh
+        </button>
+
+        <button
+          id="logoutButton"
+          class="btn btn-danger"
+          type="button"
+        >
+          Logout
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <div class="layout">
+
+      <!-- SIDEBAR -->
+
+      <aside id="sidebar" class="sidebar">
+
+        <div class="sidebar-title">Management</div>
+
+        <button
+          class="nav-btn active"
+          data-section="dashboardSection"
+          type="button"
+        >
+          📊 Dashboard
+        </button>
+
+        <button
+          class="nav-btn"
+          data-section="productsSection"
+          type="button"
+        >
+          📦 Products
+        </button>
+
+        <button
+          class="nav-btn"
+          data-section="ordersSection"
+          type="button"
+        >
+          🧾 Orders
+        </button>
+
+        <div class="sidebar-title">Business</div>
+
+        <button
+          class="nav-btn"
+          data-section="settingsSection"
+          type="button"
+        >
+          ⚙️ Settings
+        </button>
+
+      </aside>
+
+
+      <!-- MAIN -->
+
+      <main class="main">
+
+
+        <!-- =====================================================
+             DASHBOARD
+        ====================================================== -->
+
+        <section id="dashboardSection" class="admin-section">
+
+          <div class="page-title">
+            <h2>Dashboard</h2>
+            <p>Manage Sad Traders from one place.</p>
+          </div>
+
+          <div class="stats">
+
+            <div class="stat-card">
+              <div class="icon">📦</div>
+              <div id="totalProducts" class="number">0</div>
+              <div class="label">Total Products</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="icon">✅</div>
+              <div id="availableProducts" class="number">0</div>
+              <div class="label">Available Products</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="icon">❌</div>
+              <div id="unavailableProducts" class="number">0</div>
+              <div class="label">Unavailable Products</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="icon">🧾</div>
+              <div id="totalOrders" class="number">0</div>
+              <div class="label">Orders</div>
+            </div>
+
+          </div>
+
+          <div class="info-box">
+            <strong>How this works:</strong><br />
+            Add or edit products here. The customer website reads the same
+            Supabase database, so updated prices, names, images and availability
+            can appear automatically on the customer website.
+          </div>
+
+          <div class="toolbar">
+
+            <input
+              id="dashboardSearch"
+              class="toolbar-search"
+              type="search"
+              placeholder="Search products..."
+              aria-label="Search products"
+            />
+
+            <div class="toolbar-right">
+
+              <button
+                id="dashboardAddProduct"
+                class="btn btn-primary"
+                type="button"
+              >
+                + Add Product
+              </button>
+
+              <button
+                id="dashboardRefresh"
+                class="btn btn-secondary"
+                type="button"
+              >
+                ↻ Refresh
+              </button>
+
+            </div>
+
+          </div>
+
+          <div id="dashboardProductGrid" class="product-grid"></div>
+
+        </section>
+
+
+        <!-- =====================================================
+             PRODUCTS
+        ====================================================== -->
+
+        <section id="productsSection" class="admin-section hidden">
+
+          <div class="page-title">
+            <h2>Products</h2>
+            <p>Add products, change prices, update images or remove products.</p>
+          </div>
+
+          <div class="toolbar">
+
+            <input
+              id="productSearch"
+              class="toolbar-search"
+              type="search"
+              placeholder="Search product name, category..."
+              aria-label="Search products"
+            />
+
+            <div class="toolbar-right">
+
+              <select id="categoryFilter" aria-label="Filter by category">
+                <option value="">All Categories</option>
+              </select>
+
+              <button
+                id="addProductButton"
+                class="btn btn-primary"
+                type="button"
+              >
+                + Add Product
+              </button>
+
+            </div>
+
+          </div>
+
+          <div id="productsGrid" class="product-grid"></div>
+
+        </section>
+
+
+        <!-- =====================================================
+             ORDERS
+        ====================================================== -->
+
+        <section id="ordersSection" class="admin-section hidden">
+
+          <div class="page-title">
+            <h2>Customer Orders</h2>
+            <p>View orders submitted by customers.</p>
+          </div>
+
+          <div class="toolbar">
+
+            <input
+              id="orderSearch"
+              class="toolbar-search"
+              type="search"
+              placeholder="Search order, customer or phone..."
+              aria-label="Search orders"
+            />
+
+            <div class="toolbar-right">
+
+              <button
+                id="refreshOrdersButton"
+                class="btn btn-primary"
+                type="button"
+              >
+                ↻ Refresh Orders
+              </button>
+
+            </div>
+
+          </div>
+
+          <div id="ordersMessage"></div>
+
+          <div class="table-card">
+
+            <table>
+
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Phone</th>
+                  <th>Total</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="ordersTableBody"></tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             SETTINGS
+        ====================================================== -->
+
+        <section id="settingsSection" class="admin-section hidden">
+
+          <div class="page-title">
+            <h2>Business Settings</h2>
+            <p>Your current Sad Traders contact information.</p>
+          </div>
+
+          <div class="table-card" style="padding:20px;">
+
+            <div class="info-box">
+              These details are built into this admin website.
+              Your customer website can use the same business information.
+            </div>
+
+            <div class="form-group">
+              <label>Shop Name</label>
+              <input value="Sad Traders" readonly />
+            </div>
+
+            <div class="form-group">
+              <label>Location</label>
+              <input
+                value="Badlapur Padav, Jaunpur, Uttar Pradesh, India"
+                readonly
+              />
+            </div>
+
+            <div class="two-col">
+
+              <div class="form-group">
+                <label>Phone 1</label>
+                <input value="9044580975" readonly />
+              </div>
+
+              <div class="form-group">
+                <label>Phone 2</label>
+                <input value="9793398699" readonly />
+              </div>
+
+            </div>
+
+            <div class="two-col">
+
+              <div class="form-group">
+                <label>Email 1</label>
+                <input value="saadexotic786@gmail.com" readonly />
+              </div>
+
+              <div class="form-group">
+                <label>Email 2</label>
+                <input value="sadtraders292@gmail.com" readonly />
+              </div>
+
+            </div>
+
+            <div class="info-box">
+              <strong>Product management:</strong><br />
+              To add a product, tap <strong>+ Add Product</strong>.<br />
+              To change a price, tap <strong>Edit</strong> on a product,
+              change the price and save.<br />
+              To remove a product, tap <strong>Delete</strong>.
+            </div>
+
+            <div class="danger-box">
+              <strong>Important:</strong> Never put a Supabase
+              <strong>service_role</strong> or secret key into this HTML file.
+              This website uses your public/publishable key only.
+            </div>
+
+          </div>
+
+        </section>
+
+      </main>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       PRODUCT MODAL
+  ========================================================== -->
+
+  <div
+    id="productModal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="productModalTitle"
+  >
+
+    <div class="modal">
+
+      <div class="modal-header">
+
+        <h3 id="productModalTitle">Add Product</h3>
+
+        <button
+          id="closeProductModal"
+          class="close-btn"
+          type="button"
+          aria-label="Close product form"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <form id="productForm">
+
+        <div class="modal-body">
+
+          <input id="productId" type="hidden" />
+
+          <div class="two-col">
+
+            <div class="form-group">
+              <label for="productName">Product Name *</label>
+              <input
+                id="productName"
+                required
+                maxlength="150"
+                placeholder="Example: Fortune Mustard Oil"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productPrice">Price ₹ *</label>
+              <input
+                id="productPrice"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+                placeholder="190"
+              />
+            </div>
+
+          </div>
+
+
+          <div class="two-col">
+
+            <div class="form-group">
+              <label for="productUnit">Unit</label>
+              <input
+                id="productUnit"
+                maxlength="50"
+                placeholder="1 L"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="productCategory">Category</label>
+
+              <input
+                id="productCategory"
+                list="categoryList"
+                maxlength="80"
+                placeholder="Cooking Oil"
+              />
+
+              <datalist id="categoryList">
+                <option value="Atta & Flour"></option>
+                <option value="Rice"></option>
+                <option value="Pulses & Dal"></option>
+                <option value="Cooking Oil"></option>
+                <option value="Sugar & Salt"></option>
+                <option value="Spices"></option>
+                <option value="Dairy"></option>
+                <option value="Biscuits"></option>
+                <option value="Snacks"></option>
+                <option value="Beverages"></option>
+                <option value="Tea & Coffee"></option>
+                <option value="Personal Care"></option>
+                <option value="Household"></option>
+                <option value="Other Essentials"></option>
+              </datalist>
+
+            </div>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="productDescription">
+              Short Description
+            </label>
+
+            <textarea
+              id="productDescription"
+              maxlength="300"
+              placeholder="Short description of the product"
+            ></textarea>
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="productImageUrl">
+              Product Image URL
+            </label>
+
+            <input
+              id="productImageUrl"
+              type="url"
+              placeholder="https://i.ibb.co/..."
+            />
+
+            <small style="color:var(--muted);display:block;margin-top:6px;">
+              You can paste a direct ImgBB image URL here.
+            </small>
+
+            <img
+              id="imagePreview"
+              class="image-preview hidden"
+              alt="Product image preview"
+            />
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="productImageFile">
+              Or Upload Product Image
+            </label>
+
+            <input
+              id="productImageFile"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+            />
+
+            <small style="color:var(--muted);display:block;margin-top:6px;">
+              Upload requires your Supabase Storage bucket to allow
+              authenticated uploads. If upload is rejected, use an ImgBB
+              direct image URL above.
+            </small>
+
+          </div>
+
+
+          <div class="checkbox-row">
+
+            <input
+              id="productAvailable"
+              type="checkbox"
+              checked
+            />
+
+            <label for="productAvailable">
+              Product is available for customers
+            </label>
+
+          </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+
+          <button
+            id="cancelProduct"
+            class="btn btn-secondary"
+            type="button"
+          >
+            Cancel
+          </button>
+
+          <button
+            id="saveProduct"
+            class="btn btn-primary"
+            type="submit"
+          >
+            Save Product
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================================================
+       ORDER MODAL
+  ========================================================== -->
+
+  <div
+    id="orderModal"
+    class="modal-overlay hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="orderModalTitle"
+  >
+
+    <div class="modal">
+
+      <div class="modal-header">
+
+        <h3 id="orderModalTitle">Order Details</h3>
+
+        <button
+          id="closeOrderModal"
+          class="close-btn"
+          type="button"
+          aria-label="Close order details"
+        >
+          ×
+        </button>
+
+      </div>
+
+      <div id="orderModalBody" class="modal-body"></div>
+
+      <div class="modal-footer">
+
+        <button
+          id="closeOrderDetails"
+          class="btn btn-secondary"
+          type="button"
+        >
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div id="toastContainer"></div>
+
+
+  <!-- =========================================================
+       JAVASCRIPT
+  ========================================================== -->
+
+  <script>
+    "use strict";
+
+    /* =========================================================
+       GLOBAL STATE
+    ========================================================= */
+
+    let products = [];
+    let orders = [];
+    let editingProductId = null;
+
+
+    /* =========================================================
+       DOM HELPERS
+    ========================================================= */
+
+    const $ = (selector) => document.querySelector(selector);
+
+    const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+
+
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+
+    function showToast(message, type = "") {
+      const container = $("#toastContainer");
+
+      const toast = document.createElement("div");
+      toast.className = "toast " + type;
+      toast.textContent = message;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.remove();
+      }, 3500);
+    }
+
+
+    function formatPrice(value) {
+      const number = Number(value) || 0;
+
+      return "₹" + number.toLocaleString("en-IN", {
+        minimumFractionDigits: number % 1 ? 2 : 0,
+        maximumFractionDigits: 2
+      });
+    }
+
+
+    function formatDate(value) {
+      if (!value) return "—";
+
+      const date = new Date(value);
+
+      if (Number.isNaN(date.getTime())) {
+        return String(value);
+      }
+
+      return date.toLocaleString("en-IN", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      });
+    }
+
+
+    /* =========================================================
+       IMAGE FALLBACK
+    ========================================================== */
+
+    function placeholderDataURL(name = "Sad Traders") {
+
+      const safeName = String(name)
+        .replace(/[<>&"]/g, "")
+        .slice(0, 28);
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg"
+             width="800"
+             height="600"
+             viewBox="0 0 800 600">
+
+          <rect width="800" height="600" fill="#eaf7f0"/>
+
+          <circle
+            cx="400"
+            cy="250"
+            r="90"
+            fill="#176b45"
+          />
+
+          <text
+            x="400"
+            y="270"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="58"
+            font-weight="700"
+            fill="white">ST</text>
+
+          <text
+            x="400"
+            y="410"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="32"
+            font-weight="700"
+            fill="#0f4f33">${safeName}</text>
+
+          <text
+            x="400"
+            y="455"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="22"
+            fill="#68736d">Sad Traders</text>
+        </svg>
+      `;
+
+      return "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(svg);
+    }
+
+
+    function imageOrPlaceholder(url, name) {
+      const value = String(url || "").trim();
+
+      if (!value || value === "PLACEHOLDER") {
+        return placeholderDataURL(name);
+      }
+
+      return value;
+    }
+
+
+    /* =========================================================
+       AUTH
+    ========================================================== */
+
+    async function checkSession() {
+
+      try {
+
+        const {
+          data,
+          error
+        } = await supabaseClient.auth.getSession();
+
+        if (error) {
+          console.error(error);
+          showLogin();
+          return;
+        }
+
+        if (data.session) {
+          showApp(data.session.user);
+          await loadEverything();
+        } else {
+          showLogin();
+        }
+
+      } catch (error) {
+        console.error(error);
+        showLogin();
+      }
+    }
+
+
+    function showLogin() {
+      $("#loginScreen").classList.remove("hidden");
+      $("#app").classList.add("hidden");
+    }
+
+
+    function showApp(user) {
+
+      $("#loginScreen").classList.add("hidden");
+      $("#app").classList.remove("hidden");
+
+      $("#adminEmail").textContent = user?.email || "Admin";
+    }
+
+
+    $("#loginForm").addEventListener("submit", async (event) => {
+
+      event.preventDefault();
+
+      const email = $("#loginEmail").value.trim();
+      const password = $("#loginPassword").value;
+
+      const errorBox = $("#loginError");
+      const button = $("#loginButton");
+
+      errorBox.classList.add("hidden");
+      button.disabled = true;
+      button.textContent = "Signing in...";
+
+      try {
+
+        const {
+          data,
+          error
+        } = await supabaseClient.auth.signInWithPassword({
+          email,
+          password
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        showApp(data.user);
+
+        await loadEverything();
+
+      } catch (error) {
+
+        errorBox.textContent =
+          error?.message ||
+          "Login failed. Check your email and password.";
+
+        errorBox.classList.remove("hidden");
+
+      } finally {
+
+        button.disabled = false;
+        button.textContent = "🔐 Login to Admin";
+      }
+    });
+
+
+    $("#logoutButton").addEventListener("click", async () => {
+
+      await supabaseClient.auth.signOut();
+
+      products = [];
+      orders = [];
+
+      showLogin();
+
+      showToast("Logged out successfully.", "success");
+    });
+
+
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+
+      if (event === "SIGNED_OUT") {
+        showLogin();
+      }
+
+      if (event === "SIGNED_IN" && session) {
+        showApp(session.user);
+      }
+    });
+
+
+    /* =========================================================
+       LOAD PRODUCTS
+    ========================================================== */
+
+    async function loadProducts() {
+
+      try {
+
+        const {
+          data,
+          error
+        } = await supabaseClient
+          .from("products")
+          .select("*")
+          .order("name", { ascending: true });
+
+        if (error) {
+          throw error;
+        }
+
+        products = Array.isArray(data) ? data : [];
+
+        renderAllProducts();
+        updateStats();
+        populateCategories();
+
+      } catch (error) {
+
+        console.error("Product loading error:", error);
+
+        products = [];
+
+        renderAllProducts();
+        updateStats();
+
+        showToast(
+          "Could not load products: " +
+          (error?.message || "Unknown error"),
+          "error"
+        );
+      }
+    }
+
+
+    /* =========================================================
+       LOAD ORDERS
+    ========================================================== */
+
+    async function loadOrders() {
+
+      try {
+
+        /*
+          This expects an "orders" table.
+
+          If your orders table has not been created yet,
+          the dashboard will continue working and the Orders
+          section will show a helpful message.
+        */
+
+        const {
+          data,
+          error
+        } = await supabaseClient
+          .from("orders")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) {
+
+          orders = [];
+
+          $("#ordersMessage").innerHTML =
+            `<div class="danger-box">
+              Orders table could not be read.
+              <br><br>
+              Supabase says:
+              <strong>${escapeHTML(error.message)}</strong>
+            </div>`;
+
+          $("#totalOrders").textContent = "—";
+
+          return;
+        }
+
+        orders = Array.isArray(data) ? data : [];
+
+        $("#ordersMessage").innerHTML = "";
+
+        $("#totalOrders").textContent = orders.length;
+
+        renderOrders();
+
+      } catch (error) {
+
+        console.error(error);
+
+        orders = [];
+
+        $("#totalOrders").textContent = "—";
+
+        $("#ordersMessage").innerHTML =
+          `<div class="danger-box">
+            Could not load orders.
+          </div>`;
+      }
+    }
+
+
+    /* =========================================================
+       LOAD EVERYTHING
+    ========================================================== */
+
+    async function loadEverything() {
+
+      await Promise.all([
+        loadProducts(),
+        loadOrders()
+      ]);
+    }
+
+
+    $("#refreshButton").addEventListener(
+      "click",
+      loadEverything
+    );
+
+    $("#dashboardRefresh").addEventListener(
+      "click",
+      loadEverything
+    );
+
+    $("#refreshOrdersButton").addEventListener(
+      "click",
+      loadOrders
+    );
+
+
+    /* =========================================================
+       PRODUCT CATEGORIES
+    ========================================================== */
+
+    function populateCategories() {
+
+      const select = $("#categoryFilter");
+
+      const current = select.value;
+
+      const categories = [
+        ...new Set(
+          products
+            .map(product => String(product.category || "").trim())
+            .filter(Boolean)
+        )
+      ].sort((a, b) => a.localeCompare(b));
+
+      select.innerHTML =
+        `<option value="">All Categories</option>`;
+
+      categories.forEach(category => {
+
+        const option = document.createElement("option");
+
+        option.value = category;
+        option.textContent = category;
+
+        select.appendChild(option);
+      });
+
+      if (categories.includes(current)) {
+        select.value = current;
+      }
+    }
+
+
+    /* =========================================================
+       PRODUCT CARD
+    ========================================================== */
+
+    function productCard(product) {
+
+      const id = product.id;
+
+      const name = escapeHTML(product.name || "Unnamed Product");
+      const unit = escapeHTML(product.unit || "");
+      const category = escapeHTML(product.category || "Other Essentials");
+      const description = escapeHTML(product.description || "");
+
+      const price = formatPrice(product.price);
+
+      const image = imageOrPlaceholder(
+        product.image_url || product.image || "",
+        product.name
+      );
+
+      const available =
+        product.available !== false;
+
+      return `
+        <article class="product-card">
+
+          <img
+            class="product-image"
+            src="${escapeHTML(image)}"
+            alt="${name}"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='${placeholderDataURL(product.name)}';"
+          />
+
+          <div class="product-body">
+
+            <span class="product-category">
+              ${category}
+            </span>
+
+            <div class="product-name">
+              ${name}
+            </div>
+
+            <div class="product-unit">
+              ${unit || "Unit not specified"}
+            </div>
+
+            <div style="font-size:12px;color:#68736d;line-height:1.4;">
+              ${description}
+            </div>
+
+            <div class="product-price">
+              ${price}
+            </div>
+
+            <div class="product-status ${available ? "available" : "unavailable"}">
+              ${available ? "● Available to customers" : "● Hidden from customers"}
+            </div>
+
+            <div class="product-actions">
+
+              <button
+                class="btn btn-primary edit-product"
+                data-id="${escapeHTML(id)}"
+                type="button"
+              >
+                ✏️ Edit
+              </button>
+
+              <button
+                class="btn btn-danger delete-product"
+                data-id="${escapeHTML(id)}"
+                type="button"
+              >
+                🗑️ Delete
+              </button>
+
+            </div>
+
+          </div>
+
+        </article>
+      `;
+    }
+
+
+    /* =========================================================
+       RENDER PRODUCTS
+    ========================================================== */
+
+    function getFilteredProducts(searchInput, category) {
+
+      const search = String(searchInput || "")
+        .trim()
+        .toLowerCase();
+
+      return products.filter(product => {
+
+        const matchesCategory =
+          !category ||
+          String(product.category || "") === category;
+
+        if (!matchesCategory) {
+          return false;
+        }
+
+        if (!search) {
+          return true;
+        }
+
+        const text = [
+          product.name,
+          product.category,
+          product.description,
+          product.unit
+        ]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+
+        return text.includes(search);
+      });
+    }
+
+
+    function renderProducts() {
+
+      const search = $("#productSearch").value;
+      const category = $("#categoryFilter").value;
+
+      const filtered =
+        getFilteredProducts(search, category);
+
+      const grid = $("#productsGrid");
+
+      if (!filtered.length) {
+
+        grid.innerHTML = `
+          <div class="empty" style="grid-column:1/-1;">
+            <div class="empty-icon">📦</div>
+            <strong>No products found</strong>
+            <p>Try another search or add a new product.</p>
+          </div>
+        `;
+
+        return;
+      }
+
+      grid.innerHTML =
+        filtered.map(productCard).join("");
+    }
+
+
+    function renderDashboardProducts() {
+
+      const search =
+        $("#dashboardSearch").value;
+
+      const filtered =
+        getFilteredProducts(search, "");
+
+      const grid =
+        $("#dashboardProductGrid");
+
+      if (!filtered.length) {
+
+        grid.innerHTML = `
+          <div class="empty" style="grid-column:1/-1;">
+            <div class="empty-icon">📦</div>
+            <strong>No products found</strong>
+            <p>Add your first product using the button above.</p>
+          </div>
+        `;
+
+        return;
+      }
+
+      grid.innerHTML =
+        filtered.map(productCard).join("");
+    }
+
+
+    function renderAllProducts() {
+      renderProducts();
+      renderDashboardProducts();
+    }
+
+
+    $("#productSearch").addEventListener(
+      "input",
+      renderProducts
+    );
+
+    $("#categoryFilter").addEventListener(
+      "change",
+      renderProducts
+    );
+
+    $("#dashboardSearch").addEventListener(
+      "input",
+      renderDashboardProducts
+    );
+
+
+    /* =========================================================
+       PRODUCT EVENT DELEGATION
+    ========================================================== */
+
+    document.addEventListener("click", async (event) => {
+
+      const editButton =
+        event.target.closest(".edit-product");
+
+      if (editButton) {
+
+        const id = editButton.dataset.id;
+
+        const product =
+          products.find(item => String(item.id) === String(id));
+
+        if (product) {
+          openProductModal(product);
+        }
+
+        return;
+      }
+
+
+      const deleteButton =
+        event.target.closest(".delete-product");
+
+      if (deleteButton) {
+
+        const id = deleteButton.dataset.id;
+
+        const product =
+          products.find(item => String(item.id) === String(id));
+
+        if (product) {
+          await deleteProduct(product);
+        }
+
+      }
+
+    });
+
+
+    /* =========================================================
+       PRODUCT MODAL
+    ========================================================== */
+
+    function openProductModal(product = null) {
+
+      editingProductId =
+        product ? product.id : null;
+
+      $("#productModalTitle").textContent =
+        product ? "Edit Product" : "Add Product";
+
+      $("#productId").value =
+        product?.id || "";
+
+      $("#productName").value =
+        product?.name || "";
+
+      $("#productPrice").value =
+        product?.price ?? "";
+
+      $("#productUnit").value =
+        product?.unit || "";
+
+      $("#productCategory").value =
+        product?.category || "";
+
+      $("#productDescription").value =
+        product?.description || "";
+
+      $("#productImageUrl").value =
+        product?.image_url || product?.image || "";
+
+      $("#productAvailable").checked =
+        product?.available !== false;
+
+      updateImagePreview();
+
+      $("#productModal").classList.remove("hidden");
+
+      setTimeout(() => {
+        $("#productName").focus();
+      }, 50);
+    }
+
+
+    function closeProductModal() {
+
+      $("#productModal").classList.add("hidden");
+
+      $("#productForm").reset();
+
+      $("#productAvailable").checked = true;
+
+      $("#imagePreview").classList.add("hidden");
+
+      editingProductId = null;
+    }
+
+
+    $("#addProductButton").addEventListener(
+      "click",
+      () => openProductModal()
+    );
+
+    $("#dashboardAddProduct").addEventListener(
+      "click",
+      () => openProductModal()
+    );
+
+    $("#closeProductModal").addEventListener(
+      "click",
+      closeProductModal
+    );
+
+    $("#cancelProduct").addEventListener(
+      "click",
+      closeProductModal
+    );
+
+
+    $("#productModal").addEventListener(
+      "click",
+      (event) => {
+
+        if (event.target === $("#productModal")) {
+          closeProductModal();
+        }
+
+      }
+    );
+
+
+    /* =========================================================
+       IMAGE PREVIEW
+    ========================================================== */
+
+    function updateImagePreview() {
+
+      const url =
+        $("#productImageUrl").value.trim();
+
+      const preview =
+        $("#imagePreview");
+
+      if (!url) {
+
+        preview.classList.add("hidden");
+
+        return;
+      }
+
+      preview.src = url;
+      preview.alt =
+        $("#productName").value.trim() ||
+        "Product image";
+
+      preview.classList.remove("hidden");
+
+      preview.onerror = () => {
+        preview.src =
+          placeholderDataURL(
+            $("#productName").value || "Sad Traders"
+          );
+      };
+    }
+
+
+    $("#productImageUrl").addEventListener(
+      "input",
+      updateImagePreview
+    );
+
+
+    $("#productName").addEventListener(
+      "input",
+      () => {
+
+        const preview = $("#imagePreview");
+
+        if (!preview.classList.contains("hidden")) {
+          preview.alt =
+            $("#productName").value.trim() ||
+            "Product image";
+        }
+
+      }
+    );
+
+
+    /* =========================================================
+       IMAGE UPLOAD
+    ========================================================== */
+
+    async function uploadProductImage(file, productName) {
+
+      if (!file) {
+        return null;
+      }
+
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif"
+      ];
+
+      if (!allowedTypes.includes(file.type)) {
+        throw new Error(
+          "Please select a JPG, PNG, WEBP or GIF image."
+        );
+      }
+
+      const maxSize =
+        5 * 1024 * 1024;
+
+      if (file.size > maxSize) {
+        throw new Error(
+          "Image must be smaller than 5 MB."
+        );
+      }
+
+      const extension =
+        file.name.split(".").pop().toLowerCase();
+
+      const safeName =
+        String(productName || "product")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-+|-+$/g, "")
+          .slice(0, 50);
+
+      const fileName =
+        `${Date.now()}-${Math.random().toString(36).slice(2, 9)}-${safeName}.${extension}`;
+
+      const {
+        error
+      } = await supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .upload(fileName, file, {
+          cacheControl: "3600",
+          upsert: false,
+          contentType: file.type
+        });
+
+      if (error) {
+        throw error;
+      }
+
+      const {
+        data
+      } = supabaseClient.storage
+        .from(STORAGE_BUCKET)
+        .getPublicUrl(fileName);
+
+      return data?.publicUrl || null;
+    }
+
+
+    /* =========================================================
+       SAVE PRODUCT
+    ========================================================== */
+
+    $("#productForm").addEventListener(
+      "submit",
+      async (event) => {
+
+        event.preventDefault();
+
+        const button =
+          $("#saveProduct");
+
+        const name =
+          $("#productName").value.trim();
+
+        const price =
+          Number($("#productPrice").value);
+
+        const unit =
+          $("#productUnit").value.trim();
+
+        const category =
+          $("#productCategory").value.trim();
+
+        const description =
+          $("#productDescription").value.trim();
+
+        let imageUrl =
+          $("#productImageUrl").value.trim();
+
+        const imageFile =
+          $("#productImageFile").files[0];
+
+        const available =
+          $("#productAvailable").checked;
+
+        if (!name) {
+          showToast("Enter a product name.", "error");
+          return;
+        }
+
+        if (!Number.isFinite(price) || price < 0) {
+          showToast("Enter a valid price.", "error");
+          return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+
+          /* Upload image if the owner selected one. */
+
+          if (imageFile) {
+
+            try {
+
+              showToast("Uploading image...");
+
+              const uploadedUrl =
+                await uploadProductImage(
+                  imageFile,
+                  name
+                );
+
+              if (uploadedUrl) {
+                imageUrl = uploadedUrl;
+              }
+
+            } catch (uploadError) {
+
+              /*
+                If Storage upload is not configured,
+                don't destroy the product operation.
+              */
+
+              console.error(uploadError);
+
+              throw new Error(
+                "Image upload failed. If your Storage bucket does not allow uploads, paste a direct ImgBB image URL instead."
+              );
+            }
+          }
+
+
+          /*
+            The products table created earlier uses these
+            standard fields.
+
+            image_url is used for product images.
+          */
+
+          const productData = {
+            name,
+            price,
+            unit,
+            category,
+            description,
+            image_url: imageUrl || null,
+            available
+          };
+
+
+          let result;
+
+          if (editingProductId) {
+
+            result =
+              await supabaseClient
+                .from("products")
+                .update(productData)
+                .eq("id", editingProductId);
+
+          } else {
+
+            result =
+              await supabaseClient
+                .from("products")
+                .insert(productData);
+
+          }
+
+
+          if (result.error) {
+            throw result.error;
+          }
+
+
+          closeProductModal();
+
+          showToast(
+            editingProductId
+              ? "Product updated successfully."
+              : "Product added successfully.",
+            "success"
+          );
+
+          await loadProducts();
+
+        } catch (error) {
+
+          console.error("Save product error:", error);
+
+          showToast(
+            error?.message ||
+            "Could not save product.",
+            "error"
+          );
+
+        } finally {
+
+          button.disabled = false;
+          button.textContent = "Save Product";
+        }
+
+      }
+    );
+
+
+    /* =========================================================
+       DELETE PRODUCT
+    ========================================================== */
+
+    async function deleteProduct(product) {
+
+      const confirmed =
+        window.confirm(
+          `Delete "${product.name}"?\n\nThis cannot be undone.`
+        );
+
+      if (!confirmed) {
+        return;
+      }
+
+      try {
+
+        const {
+          error
+        } = await supabaseClient
+          .from("products")
+          .delete()
+          .eq("id", product.id);
+
+        if (error) {
+          throw error;
+        }
+
+        showToast(
+          "Product deleted.",
+          "success"
+        );
+
+        await loadProducts();
+
+      } catch (error) {
+
+        console.error(error);
+
+        showToast(
+          error?.message ||
+          "Could not delete product.",
+          "error"
+        );
+      }
+    }
+
+
+    /* =========================================================
+       STATISTICS
+    ========================================================== */
+
+    function updateStats() {
+
+      const total =
+        products.length;
+
+      const available =
+        products.filter(
+          product => product.available !== false
+        ).length;
+
+      const unavailable =
+        total - available;
+
+      $("#totalProducts").textContent =
+        total;
+
+      $("#availableProducts").textContent =
+        available;
+
+      $("#unavailableProducts").textContent =
+        unavailable;
+    }
+
+
+    /* =========================================================
+       ORDERS
+    ========================================================== */
+
+    function findOrderField(order, possibleNames) {
+
+      for (const name of possibleNames) {
+
+        if (
+          Object.prototype.hasOwnProperty.call(
+            order,
+            name
+          )
+        ) {
+          return order[name];
+        }
+
+      }
+
+      return null;
+    }
+
+
+    function renderOrders() {
+
+      const body =
+        $("#ordersTableBody");
+
+      const search =
+        $("#orderSearch").value
+          .trim()
+          .toLowerCase();
+
+      const filtered =
+        orders.filter(order => {
+
+          if (!search) {
+            return true;
+          }
+
+          const text =
+            Object.values(order)
+              .filter(value =>
+                typeof value === "string" ||
+                typeof value === "number"
+              )
+              .join(" ")
+              .toLowerCase();
+
+          return text.includes(search);
+        });
+
+
+      if (!filtered.length) {
+
+        body.innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty">
+                <div class="empty-icon">🧾</div>
+                <strong>No orders found</strong>
+              </div>
+            </td>
+          </tr>
+        `;
+
+        return;
+      }
+
+
+      body.innerHTML =
+        filtered.map((order, index) => {
+
+          const orderId =
+            findOrderField(
+              order,
+              [
+                "order_reference",
+                "order_id",
+                "orderid",
+                "reference",
+                "id"
+              ]
+            );
+
+          const customer =
+            findOrderField(
+              order,
+              [
+                "customer_name",
+                "name"
+              ]
+            );
+
+          const phone =
+            findOrderField(
+              order,
+              [
+                "customer_phone",
+                "phone",
+                "mobile"
+              ]
+            );
+
+          const total =
+            findOrderField(
+              order,
+              [
+                "order_total",
+                "total",
+                "grand_total"
+              ]
+            );
+
+          const date =
+            findOrderField(
+              order,
+              [
+                "created_at",
+                "order_date_time",
+                "date"
+              ]
+            );
+
+          const status =
+            findOrderField(
+              order,
+              [
+                "status",
+                "order_status"
+              ]
+            ) || "New";
+
+
+          return `
+            <tr>
+
+              <td>
+                <strong>
+                  ${escapeHTML(orderId || `Order ${index + 1}`)}
+                </strong>
+              </td>
+
+              <td>
+                ${escapeHTML(customer || "—")}
+              </td>
+
+              <td>
+                ${escapeHTML(phone || "—")}
+              </td>
+
+              <td>
+                <strong>
+                  ${total !== null ? formatPrice(total) : "—"}
+                </strong>
+              </td>
+
+              <td>
+                ${escapeHTML(formatDate(date))}
+              </td>
+
+              <td>
+                <span class="order-status">
+                  ${escapeHTML(status)}
+                </span>
+              </td>
+
+              <td>
+
+                <button
+                  class="btn btn-secondary view-order"
+                  data-index="${index}"
+                  type="button"
+                >
+                  View
+                </button>
+
+              </td>
+
+            </tr>
+          `;
+
+        }).join("");
+    }
+
+
+    $("#orderSearch").addEventListener(
+      "input",
+      renderOrders
+    );
+
+
+    document.addEventListener(
+      "click",
+      (event) => {
+
+        const button =
+          event.target.closest(".view-order");
+
+        if (!button) {
+          return;
+        }
+
+        const index =
+          Number(button.dataset.index);
+
+        const order =
+          orders[index];
+
+        if (order) {
+          openOrderModal(order);
+        }
+
+      }
+    );
+
+
+    /* =========================================================
+       ORDER DETAILS
+    ========================================================== */
+
+    function openOrderModal(order) {
+
+      const body =
+        $("#orderModalBody");
+
+      const entries =
+        Object.entries(order);
+
+      body.innerHTML = "";
+
+      entries.forEach(([key, value]) => {
+
+        const wrapper =
+          document.createElement("div");
+
+        wrapper.style.marginBottom = "16px";
+
+        const label =
+          document.createElement("div");
+
+        label.style.fontWeight = "800";
+        label.style.fontSize = "12px";
+        label.style.color = "#68736d";
+        label.style.marginBottom = "5px";
+
+        label.textContent =
+          key.replace(/_/g, " ").toUpperCase();
+
+        const content =
+          document.createElement("div");
+
+        content.style.whiteSpace = "pre-wrap";
+        content.style.lineHeight = "1.5";
+        content.textContent =
+          value === null || value === undefined
+            ? "—"
+            : String(value);
+
+        wrapper.appendChild(label);
+        wrapper.appendChild(content);
+
+        body.appendChild(wrapper);
+      });
+
+      $("#orderModal").classList.remove("hidden");
+    }
+
+
+    function closeOrderModal() {
+      $("#orderModal").classList.add("hidden");
+      $("#orderModalBody").textContent = "";
+    }
+
+
+    $("#closeOrderModal").addEventListener(
+      "click",
+      closeOrderModal
+    );
+
+    $("#closeOrderDetails").addEventListener(
+      "click",
+      closeOrderModal
+    );
+
+    $("#orderModal").addEventListener(
+      "click",
+      (event) => {
+
+        if (event.target === $("#orderModal")) {
+          closeOrderModal();
+        }
+
+      }
+    );
+
+
+    /* =========================================================
+       NAVIGATION
+    ========================================================== */
+
+    $$(".nav-btn").forEach(button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          const target =
+            button.dataset.section;
+
+          $$(".nav-btn").forEach(item => {
+            item.classList.remove("active");
+          });
+
+          button.classList.add("active");
+
+          $$(".admin-section").forEach(section => {
+            section.classList.add("hidden");
+          });
+
+          const section =
+            document.getElementById(target);
+
+          if (section) {
+            section.classList.remove("hidden");
+          }
+
+          $("#sidebar").classList.remove("open");
+
+          if (target === "ordersSection") {
+            loadOrders();
+          }
+
+        }
+      );
+
+    });
+
+
+    /* =========================================================
+       MOBILE MENU
+    ========================================================== */
+
+    $("#mobileMenuButton").addEventListener(
+      "click",
+      () => {
+        $("#sidebar").classList.toggle("open");
+      }
+    );
+
+
+    /* =========================================================
+       ESC KEY
+    ========================================================== */
+
+    document.addEventListener(
+      "keydown",
+      (event) => {
+
+        if (event.key !== "Escape") {
+          return;
+        }
+
+        if (!$("#productModal").classList.contains("hidden")) {
+          closeProductModal();
+        }
+
+        if (!$("#orderModal").classList.contains("hidden")) {
+          closeOrderModal();
+        }
+
+        $("#sidebar").classList.remove("open");
+      }
+    );
+
+
+    /* =========================================================
+       INITIALIZE
+    ========================================================== */
+
+    checkSession();
+
+  </script>
+
+</body>
+  </html>
